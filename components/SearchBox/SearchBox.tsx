@@ -1,16 +1,16 @@
-import css from "./SearchBox.module.css";
+import css from './SearchBox.module.css';
 
 interface SearchBoxProps {
-  defaultValue: string;
+  value: string;
   onChange: (value: string) => void;
 }
 
-function SearchBox({ defaultValue, onChange }: SearchBoxProps) {
+function SearchBox({ value, onChange }: SearchBoxProps) {
   return (
     <input
       className={css.input}
       type="text"
-      defaultValue={defaultValue}
+      value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder="Search notes"
     />

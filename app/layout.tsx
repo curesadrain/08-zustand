@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
-        width: '1200',
-        height: '630',
+        width: 1200,
+        height: 630,
         alt: 'NoteHUB at GoIT',
       },
     ],

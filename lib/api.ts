@@ -28,7 +28,7 @@ export const FetchNotes = async (
     params: {
       page,
       search,
-      tag,
+      tag: tag === '' || tag === 'all' ? undefined : tag,
     },
   });
   return response.data;

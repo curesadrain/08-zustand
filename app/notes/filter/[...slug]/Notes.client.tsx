@@ -1,6 +1,6 @@
 'use client';
 
-import css from './SidebarNotes.module.css';
+import css from './Notes.module.css';
 import NoteList from '@/components/NoteList/NoteList';
 import { FetchNotes } from '@/lib/api';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
@@ -25,6 +25,7 @@ function SidebarNotesClient({
 }: SidebarNotesClientProps) {
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [inputValue, setInputValue] = useState(initialQuery);
   // const [modalState, setModalState] = useState(false);
 
   // const openModal = () => {
@@ -45,16 +46,21 @@ function SidebarNotesClient({
     isPlaceholderData,
     error,
   } = useQuery({
-    queryKey: ['notes', searchQuery, currentPage, selectedTag],
-    queryFn: () => FetchNotes(currentPage, searchQuery, selectedTag),
+    queryKey: ['notes', searchQuery, currentPage, selectedTag ?? ''],
+    queryFn: () => FetchNotes(currentPage, searchQuery, selectedTag ?? ''),
     placeholderData: keepPreviousData,
-    refetchOnMount: false,
+    // refetchOnMount: false,
   });
 
-  const handleSearch = useDebouncedCallback((value: string) => {
+  const handleDebouncedSearch = useDebouncedCallback((value: string) => {
     setSearchQuery(value);
     setCurrentPage(1);
   }, 500);
+
+  const handleInput = (value: string) => {
+    setInputValue(value);
+    handleDebouncedSearch(value);
+  };
 
   useEffect(() => {
     if (error) {
@@ -78,7 +84,7 @@ function SidebarNotesClient({
       <Toaster />
       <header className={css.toolbar}>
         {showLoader && <Loader />}
-        <SearchBox defaultValue={searchQuery} onChange={handleSearch} />
+        <SearchBox value={inputValue} onChange={handleInput} />
         {data.totalPages > 1 && (
           <Pagination
             totalPages={data.totalPages}

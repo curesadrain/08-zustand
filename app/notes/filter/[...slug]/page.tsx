@@ -5,6 +5,7 @@ import {
 } from '@tanstack/react-query';
 import { FetchNotes } from '@/lib/api';
 import SidebarNotesClient from './Notes.client';
+import { Metadata } from 'next';
 
 interface SidebarNotesServerProps {
   searchParams: Promise<{
@@ -14,6 +15,30 @@ interface SidebarNotesServerProps {
   params: Promise<{
     slug: string[];
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: SidebarNotesServerProps): Promise<Metadata> {
+  const { slug } = await params;
+  const category = slug[0];
+  return {
+    title: `Category: ${category}`,
+    description: `Your organized list of notes by "${category}" category`,
+    openGraph: {
+      title: `Category: ${category}`,
+      description: `Your organized list of notes by "${category}" category`,
+      url: `https://08-zustand-wheat-kappa.vercel.app/notes/filter/${slug}`,
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: '1200',
+          height: '630',
+          alt: 'NoteHUB at GoIT',
+        },
+      ],
+    },
+  };
 }
 
 async function SidebarNotesServer({
